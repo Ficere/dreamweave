@@ -151,91 +151,6 @@
   let currentPaletteKey = null;
 
   // ---------------------------------------------------------------------
-  // Tabs (paste / sample)
-  // ---------------------------------------------------------------------
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      const key = tab.getAttribute('data-tab');
-      document.querySelectorAll('.tab-panel').forEach(p => {
-        p.hidden = p.getAttribute('data-panel') !== key;
-      });
-    });
-  });
-
-  // ---------------------------------------------------------------------
-  // Sample data (the dream from the original conversation)
-  // ---------------------------------------------------------------------
-  const SAMPLE = {
-    summary: {
-      core_theme: "集体节奏、自我照护与责任负担之间的冲突",
-      one_sentence_interpretation: "梦者为了找回个人的舒适感或立足方式，独自穿过需要表现出勇气的风险空间，但最终因解决问题而错过自身补给。",
-      non_predictive_disclaimer: "这是根据梦境情节提出的心理假设，不代表未来预兆。"
-    },
-    narrative_structure: {
-      starting_state: "与亲近对象共享食物并参与集体旅程",
-      goal: "找回丢失的拖鞋并回到队伍",
-      obstacles: ["集体停留时间有限", "必须穿过有大量狗的庄园", "路途漫长"],
-      coping_actions: ["牺牲吃饭时间返回寻找", "以自信和勇气穿过狗群"],
-      discoveries: ["庄园收养了很多残障小女孩"],
-      outcome: "完成寻找并重新加入集体",
-      unmet_need: "没有吃饭，未能获得恢复和补给"
-    },
-    emotional_arc: [
-      { stage: "带小宝吃甜饵块", emotion: "温暖满足", intensity: 6, source: "inferred", confidence: "medium" },
-      { stage: "发现拖鞋丢了", emotion: "着急", intensity: 6, source: "inferred", confidence: "medium" },
-      { stage: "穿过狗群庄园", emotion: "警觉但克制的勇气", intensity: 7, source: "explicit", confidence: "high" },
-      { stage: "看到残障小女孩", emotion: "心疼/沉重", intensity: 5, source: "inferred", confidence: "low" },
-      { stage: "赶回却没吃饭", emotion: "疲惫与落空", intensity: 8, source: "explicit", confidence: "high" }
-    ],
-    symbols: [
-      { element: "拖鞋", dream_function: "失去贴身、轻松的行动工具", personal_association: null, hypotheses: ["舒适感或个人节奏暂时丢失"], confidence: "medium" },
-      { element: "狗群", dream_function: "可亲近但有攻击潜力的守卫", personal_association: null, hypotheses: ["组织压力或本能警觉"], confidence: "medium" },
-      { element: "残障小女孩", dream_function: "高度脆弱、需要长期照护的群体", personal_association: null, hypotheses: ["被忽略的脆弱部分或承担的弱势项目"], confidence: "low" }
-    ],
-    core_conflicts: ["自我照护 vs 任务闭环", "个人节奏 vs 集体时间表", "允许脆弱 vs 必须表现强大"],
-    frameworks_applied: [
-      { name: "continuity_hypothesis", trigger_reason: "default", contribution: "映射到近期高负荷带队/管理节奏" },
-      { name: "somatic", trigger_reason: "梦境结局出现饥饿", contribution: "生成生理替代解释" },
-      { name: "threat_simulation", trigger_reason: "梦中出现可能攻击的狗群", contribution: "分析应对策略是否对应现实风险应对模式" }
-    ],
-    hypotheses: [
-      {
-        title: "解决问题优先于自身补给",
-        claim: "梦可能反映梦者习惯利用自己的恢复时间处理遗漏和风险。",
-        evidence: ["在吃饭休息时间返回找拖鞋", "最终赶回但没有吃饭", "集体立即再次出发"],
-        counter_evidence: ["尚不清楚梦者现实中是否确有类似行为模式"],
-        confidence: "high",
-        validation_question: "最近是否常在别人休息时继续处理只有你能闭环的问题？"
-      },
-      {
-        title: "强者姿态是安全策略",
-        claim: "梦者可能相信面对不确定环境时，只有表现得稳定而勇敢，才能避免被攻击或质疑。",
-        evidence: ["梦中明确规定只有自信勇敢才不会被狗咬"],
-        counter_evidence: ["狗也可能来自近期真实经历或媒体内容"],
-        confidence: "medium",
-        validation_question: "现实中是否存在一个环境，让你觉得一旦显露迟疑就会受到压力？"
-      }
-    ],
-    alternative_explanations: ["睡眠期间真实饥饿被整合进梦境", "近期乘车、丢物或接触犬只的记忆重组", "对家庭出行或赶时间的普通预演"],
-    traditional_culture_view: { enabled: false, content: null, disclaimer: "民俗/文化视角，非事实判断" },
-    clarifying_questions: [
-      "最后最难受的是没有吃到饭，还是没有人等你？",
-      "面对狗群时主要是害怕，还是有掌控挑战的感觉？",
-      "看到残障小女孩时最强烈的情绪是什么？",
-      "小宝在现实中是谁，对你意味着什么？"
-    ],
-    reflection_actions: [
-      "观察近期是否经常用休息时间处理风险和遗漏",
-      "区分哪些问题必须亲自解决，哪些可以交由他人承担",
-      "下一周记录被任务推迟的吃饭、训练恢复和休息需求"
-    ],
-    safety: { diagnosis_made: false, prediction_made: false, escalation_recommended: false, reason: null }
-  };
-
-  // ---------------------------------------------------------------------
   // Icons (inline SVG helpers)
   // ---------------------------------------------------------------------
   const ICONS = {
@@ -545,7 +460,7 @@
   document.getElementById('render-btn').addEventListener('click', () => {
     const val = jsonInput.value.trim();
     if (!val) {
-      errorEl.textContent = '请先粘贴 DreamWeave 输出的 JSON，或点击"加载示例"。';
+      errorEl.textContent = '请先粘贴 DreamWeave 输出的 JSON。';
       return;
     }
     tryRender(val);
@@ -555,10 +470,6 @@
     jsonInput.value = '';
     errorEl.textContent = '';
     jsonInput.focus();
-  });
-
-  document.getElementById('load-sample-btn').addEventListener('click', () => {
-    renderReport(SAMPLE);
   });
 
   document.getElementById('back-btn').addEventListener('click', () => {
@@ -571,5 +482,22 @@
       document.getElementById('render-btn').click();
     }
   });
+
+  // -----------------------------------------------------------------------
+  // Auto-render on load if this page was generated by the DreamWeave skill
+  // with the dream result already embedded (no manual paste needed).
+  // -----------------------------------------------------------------------
+  (function autoRenderEmbeddedData() {
+    const el = document.getElementById('embedded-dream-data');
+    if (!el) return; // generic tool page — show input view as normal
+    try {
+      const data = JSON.parse(el.textContent);
+      renderReport(data);
+    } catch (e) {
+      // Malformed embedded data — fall back to input view so the raw JSON
+      // can still be pasted and debugged manually.
+      console.error('DreamWeave: failed to parse embedded dream data', e);
+    }
+  })();
 
 })();

@@ -20,7 +20,13 @@
 
 ## 使用方法
 
-打开 `index.html`（或本地起一个静态服务器），选择「粘贴 JSON」标签，粘贴 DreamWeave skill 输出的 JSON 后点击「生成报告」；也可以点击「加载示例」直接查看示例报告效果。
+### 方法1：手动粘贴（通用工具模式）
+
+打开 `index.html`（或本地起一个静态服务器），在输入框粘贴 DreamWeave skill 输出的 JSON 后点击「生成报告」。
+
+### 方法2：自动渲染（skill 自动交付模式）
+
+在 `index.html` 中 `<script src="app.js">` 之前插入包含完整 JSON 结果的 `<script type="application/json" id="embedded-dream-data">...</script>` 标签，页面加载时会自动读取并直接渲染报告视图，无需任何手动操作。DreamWeave skill 完成一次解梦分析后，会自动注入这个标签并交付这个可直接打开的 HTML 报告，作为与 Markdown 报告并列的两个交付物之一。
 
 ## 文件
 

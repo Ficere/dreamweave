@@ -46,6 +46,24 @@ metadata:
 
 若调用方要求机器可读输出，使用 `references/output-templates.md` 中的 JSON schema。
 
+### 交付件：每次分析完成后必须产出两个文件
+
+分析完成并通过质量检查后，在本地生成以下两个交付件（不需要用户额外要求，不需要“加载示例”等中间步骤）：
+
+1. **Markdown 报告**（`.md`）——按 `references/output-templates.md` 的 Markdown 模板排版，供阅读/编辑/归档。
+2. **可直接打开的 HTML 可视化报告**（`.html`）——基于 `report-viewer/` 模板生成。具体做法：
+   - 复制 `report-viewer/index.html`、`style.css`、`app.js` 三个文件到输出位置（或将 CSS/JS 内嵌到单个 HTML 文件中以便分发）。
+   - 将本次分析得到的完整 JSON 结果，序列化后插入 `index.html` 中 `<script src="app.js">` 之前的：
+     ```html
+     <script type="application/json" id="embedded-dream-data">
+     { ...完整 JSON结果... }
+     </script>
+     ```
+   - 页面加载后会自动检测到该标签并直接跳转到报告视图（根据内容自动适配配色），**不需要用户手动粘贴或点击“加载示例”**——该按钮已从模板中移除。
+   - 文件命名建议：`dream-report-YYYYMMDD-HHmm.html`，与同批次的 Markdown 报告使用相同前缀，方便关联。
+
+若当前运行环境支持预览/分发静态站点，可将该 HTML 报告部署预览并将链接一并交付。
+
 ## 纵向追踪（多次/重复梦境）
 
 当用户提供多次梦境记录或要求追踪模式时，参考 `references/longitudinal-tracking.md`：包含重复梦判定、简化版 Hall–Van de Castle 量化编码（人物/攻击-友好/成败比例等跨梦统计）、以及置信度随用户反馈回流调整（belief update）的规则。

@@ -48,10 +48,7 @@
 
     <div class="input-panel">
       <div class="input-panel-head">
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="paste" role="tab" aria-selected="true">粘贴 JSON</button>
-          <button class="tab" data-tab="sample" role="tab" aria-selected="false">加载示例</button>
-        </div>
+        <span class="input-panel-title">粘贴 JSON</span>
       </div>
 
       <div class="tab-panel" data-panel="paste">
@@ -71,11 +68,6 @@
             <button id="render-btn" class="btn btn-primary" type="button">生成报告</button>
           </div>
         </div>
-      </div>
-
-      <div class="tab-panel" data-panel="sample" hidden>
-        <p class="sample-desc">没有现成的 JSON？加载一份示例梦境（拖鞋丢了 · 穿过狗群庄园 · 饿肚子出发），看看报告长什么样。</p>
-        <button id="load-sample-btn" class="btn btn-primary" type="button">加载示例并生成</button>
       </div>
     </div>
 
@@ -106,6 +98,14 @@
 
 </main>
 
+<!--
+  如果本页面是由 DreamWeave skill 自动生成的报告（而不是通用工具页面），
+  在这里插入一个包含完整 JSON 结果的 script 标签，页面加载后会自动跳过输入界面直接渲染报告：
+
+  <script type="application/json" id="embedded-dream-data">
+  { ... 完整 DreamWeave JSON 结果 ... }
+  </script>
+-->
 <script src="app.js"></script>
 </body>
 </html>
